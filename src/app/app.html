@@ -1,0 +1,70 @@
+<main class="calculator-shell">
+  <section class="calculator-panel" aria-labelledby="calculator-title">
+    <div class="intro">
+      <p class="eyebrow">INNOCV front-end challenge</p>
+      <h1 id="calculator-title">Angular Calculator</h1>
+      <p class="subtitle">Perform one operation on two numbers with clear feedback.</p>
+    </div>
+
+    <section class="feedback" aria-live="polite">
+      @if (errorMessage()) {
+        <p class="error-message">{{ errorMessage() }}</p>
+      } @else if (hasResult()) {
+        <div class="result-card">
+          <span class="expression">{{ result()?.expression }}</span>
+          <strong>{{ result()?.value | number: '1.0-6' }}</strong>
+        </div>
+      } @else {
+        <p class="empty-state">Enter two numbers and choose an operation.</p>
+      }
+    </section>
+
+    <form class="calculator-form" (ngSubmit)="calculate()" novalidate>
+      <div class="number-grid">
+        <label class="field">
+          <span>First number</span>
+          <input
+            name="firstNumber"
+            type="number"
+            inputmode="decimal"
+            placeholder="0"
+            [(ngModel)]="firstNumber"
+          />
+        </label>
+
+        <label class="field">
+          <span>Second number</span>
+          <input
+            name="secondNumber"
+            type="number"
+            inputmode="decimal"
+            placeholder="0"
+            [(ngModel)]="secondNumber"
+          />
+        </label>
+      </div>
+
+      <fieldset class="operations" aria-label="Operation">
+        <legend>Operation</legend>
+
+        @for (operation of operations; track operation.id) {
+          <label class="operation-option" [class.selected]="selectedOperation === operation.id">
+            <input
+              type="radio"
+              name="operation"
+              [value]="operation.id"
+              [(ngModel)]="selectedOperation"
+            />
+            <span class="operation-symbol">{{ operation.symbol }}</span>
+            <span>{{ operation.label }}</span>
+          </label>
+        }
+      </fieldset>
+
+      <div class="actions">
+        <button class="primary-button" type="submit">Calculate</button>
+        <button class="secondary-button" type="button" (click)="reset()">Clear</button>
+      </div>
+    </form>
+  </section>
+</main>
